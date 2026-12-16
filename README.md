@@ -4,6 +4,33 @@
 
 **All you need:** an ExpressLRS (CRSF) link, telemetry on in Betaflight or INAV (it is by default), and an EdgeTX radio with a 128x64 screen ([compatibility](#compatibility)).
 
+## RadioMaster TX15 (color EdgeTX radios)
+
+Color EdgeTX radios don't run telemetry scripts (`/SCRIPTS/TELEMETRY`); they run **widgets**. The [`tx15/`](tx15/WIDGETS) folder holds all four screens as widgets, redrawn for the TX15's 480x320 screen. Telemetry, home, arming and SD-save logic are unchanged, and Recovr's QR encoder is a byte-for-byte copy.
+
+| Preflt | QFlght |
+|---|---|
+| ![Preflt on the TX15](img/tx15_preflt.png) | ![QFlght on the TX15](img/tx15_qflght.png) |
+| **WFlght** | **Recovr** |
+| ![WFlght on the TX15](img/tx15_wflght.png) | ![Recovr on the TX15](img/tx15_recovr.png) |
+
+**Install**
+
+1. Copy the folders in `tx15/WIDGETS/` to `/WIDGETS/` on the SD card, so you end up with `/WIDGETS/PREFLT/main.lua`, `/WIDGETS/QFLGHT/main.lua`, `/WIDGETS/WFLGHT/main.lua` and `/WIDGETS/RECOVR/main.lua`.
+2. Discover the sensors as described in [Install](#install) below.
+3. In the screen setup, add a main view with the one-zone layout. To use the whole 480x320 screen, turn off Top bar, Sliders, Trims and Flight mode. With the top bar on you get a 480x275 zone, which also works. Then use Setup widgets to pick Preflt, QFlght, WFlght or Recovr. You can also put a widget in any zone and open it with the widget's Full screen option.
+4. A widget placed on any of the model's main views keeps running in the background, so Recovr keeps the last fix even when another view is showing.
+
+**Differences from the B&W scripts**
+
+- Bigger fonts everywhere. The QR is drawn at 8 px per module (264 px square).
+- The attitude is in color. `SKY` and `GND` at the top of QFlght and WFlght set the colors; black and white give the original look.
+- The layout follows the zone: the full screen down to about 300x200, and a short text summary in smaller zones.
+- Recovr saves to `/WIDGETS/RECOVR/recovr.dat`. The `OLED` setting is gone because the QR is always dark on light.
+- Needs EdgeTX 2.11 or newer (the TX15 ships with 2.12+).
+
+**Testing so far:** not yet run on a radio. The screenshots come from a desktop harness that runs the widgets against a mock of the EdgeTX 2.12 color LCD API, using EdgeTX's own fonts and its line and triangle fill algorithms. The harness covered 216 scenario and zone combinations, including no data, a 3 km flight, link loss, a reboot with a saved fix and worst-case value widths. Every QR it rendered decodes (checked with `zbarimg`).
+
 ## The idea
 
 - **Only what matters.** Each screen shows what you need at that moment of the flight. No menus, no pages, no bloat.
