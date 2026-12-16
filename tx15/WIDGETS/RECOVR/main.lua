@@ -1,3 +1,5 @@
+-- Original 128x64 script by PlatyFPV: https://github.com/platy4/platys-long-range-luas
+-- (this widget port for color radios / RadioMaster TX15 lives in a fork of it).
 -- Recovr for color EdgeTX radios: the recovr crash-recovery screen as a widget, laid out for
 -- the RadioMaster TX15 (480x320). Full screen, or a one-zone layout with or without the
 -- top bar (480x275): QR code of the last GPS fix on the right (8 px modules on the TX15),

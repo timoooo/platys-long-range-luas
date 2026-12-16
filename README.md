@@ -1,5 +1,7 @@
 <p align="center"><img src="img/header.gif" alt="Platy's Long Range LUAs: telemetry screens for long range FPV. preflt, QFlght and recovr running side by side"></p>
 
+> **Fork of [platy4/platys-long-range-luas](https://github.com/platy4/platys-long-range-luas).** All the original scripts, the ideas behind them and the rest of this README are **PlatyFPV**'s work. This fork only adds the RadioMaster TX15 / color EdgeTX widget versions in [`tx15/`](tx15/WIDGETS). Go star the original.
+
 **Use one, or all three.** Each script works on its own, but they're made to run together, well within the radio's Lua CPU and memory limits.
 
 **All you need:** an ExpressLRS (CRSF) link, telemetry on in Betaflight or INAV (it is by default), and an EdgeTX radio with a 128x64 screen ([compatibility](#compatibility)).

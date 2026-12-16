@@ -1,3 +1,5 @@
+-- Original 128x64 script by PlatyFPV: https://github.com/platy4/platys-long-range-luas
+-- (this widget port for color radios / RadioMaster TX15 lives in a fork of it).
 -- Preflt for color EdgeTX radios: the preflt pre-flight screen as a widget, laid out for
 -- the RadioMaster TX15 (480x320). Full screen, or a one-zone layout with or without the
 -- top bar (480x275); any zone down to 300x190 keeps the full layout, smaller ones get a
